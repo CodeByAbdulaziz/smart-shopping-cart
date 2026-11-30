@@ -74,29 +74,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
             subtitle: 'Shop freely. An account is always optional.',
           ),
           SurfaceCard(
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.health_and_safety_outlined),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const LText(
+                const Row(
+                  children: [
+                    Icon(Icons.health_and_safety_outlined),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: LText(
                         'Allergies',
                         style: TextStyle(fontWeight: FontWeight.w800),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        session.allergies.isEmpty
-                            ? context.tr('No allergies saved')
-                            : session.allergies
-                                  .map((a) => context.tr(a.label))
-                                  .join(' · '),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 8),
+                Text(
+                  session.allergies.isEmpty
+                      ? context.tr('No allergies saved')
+                      : session.allergies
+                            .map((a) => context.tr(a.label))
+                            .join(' · '),
+                ),
+                const SizedBox(height: 4),
                 TextButton(
                   key: const Key('settings-edit-profile'),
                   onPressed: () => Navigator.of(context).pushNamed('/profile'),
