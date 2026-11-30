@@ -1,0 +1,126 @@
+/// Arabic translations for the researched product catalog and its provenance.
+const productResearchArabic = <String, String>{
+  'Not verified': 'غير متحقق منه',
+  'Demo data': 'بيانات تجريبية',
+  'Demo price': 'سعر تجريبي',
+  'Demo availability': 'توفر تجريبي',
+  'Name': 'الاسم',
+  'Brand': 'العلامة التجارية',
+  'Package size': 'حجم العبوة',
+  'Variant': 'الصنف',
+  'Nutrition': 'القيم الغذائية',
+  'Ingredient summary': 'ملخص المكونات',
+  'Allergens': 'مسببات الحساسية',
+  'Possible traces': 'آثار محتملة',
+  'Storage instructions': 'تعليمات التخزين',
+  'Calories': 'السعرات الحرارية',
+  'Fat': 'الدهون',
+  'Total fat': 'الدهون الكلية',
+  'Saturated fat': 'الدهون المشبعة',
+  'Trans fat': 'الدهون المتحولة',
+  'Cholesterol': 'الكوليسترول',
+  'Sodium': 'الصوديوم',
+  'Total carbohydrates': 'إجمالي الكربوهيدرات',
+  'Dietary fiber': 'الألياف الغذائية',
+  'Total sugars': 'إجمالي السكريات',
+  'Includes added sugars': 'يتضمن سكريات مضافة',
+  'Vitamin A': 'فيتامين أ',
+  'Vitamin D3': 'فيتامين د٣',
+  'Calcium': 'الكالسيوم',
+  'Protein': 'البروتين',
+  'Carbohydrates': 'الكربوهيدرات',
+  'Full ingredients': 'قائمة المكونات الكاملة',
+  'Complete allergen statement': 'بيان مسببات الحساسية الكامل',
+  'Manufacturer barcode': 'باركود الشركة المصنعة',
+  'Live price and stock': 'السعر والمخزون الفعليان',
+  'Image reuse rights': 'حقوق إعادة استخدام الصورة',
+  'Manufacturer identity': 'هوية الشركة المصنعة',
+  'Model': 'الطراز',
+  'Manufacturer SKU': 'رمز المنتج لدى الشركة المصنعة',
+  'Dimensions': 'الأبعاد',
+  'Materials': 'المواد',
+  'Technical specifications': 'المواصفات الفنية',
+  'Compatibility': 'التوافق',
+  'Included accessories': 'الملحقات المرفقة',
+  'Warranty': 'الضمان',
+  'Safety instructions': 'تعليمات السلامة',
+  'Product image': 'صورة المنتج',
+  'Almarai manufacturer product page': 'صفحة المنتج لدى المراعي',
+  'Nadec manufacturer product page': 'صفحة المنتج لدى نادك',
+  'Carrefour Saudi Arabia product listing': 'صفحة المنتج لدى كارفور السعودية',
+  'Spinneys Saudi Arabia product listing': 'صفحة المنتج لدى سبينس السعودية',
+  'LuLu Saudi Arabia product listing': 'صفحة المنتج لدى لولو السعودية',
+  'Fresh cow milk, full fat': 'حليب بقري طازج كامل الدسم',
+  'Pasteurized orange juice from concentrate': 'عصير برتقال مبستر من المركزات',
+  'Still drinking water': 'مياه شرب غير غازية',
+  'Original milk chocolate, caramel and biscuit twin bar':
+      'قطعتان أصليتان من البسكويت والكراميل بشوكولاتة الحليب',
+  'Nacho Cheese tortilla chips': 'رقائق تورتيلا بنكهة جبنة الناتشو',
+  'per 250 ml': 'لكل ٢٥٠ مل',
+  'per 25 g': 'لكل ٢٥ غراماً',
+  'Milk; complete package allergen statement not verified.':
+      'الحليب؛ لم يتم التحقق من بيان مسببات الحساسية الكامل على العبوة.',
+  'Not verified — full package ingredient list unavailable.':
+      'غير متحقق منه — قائمة المكونات الكاملة على العبوة غير متاحة.',
+  'Not verified — follow the physical package.':
+      'غير متحقق منه — اتبع التعليمات على العبوة الفعلية.',
+  'Manufacturer product-page values; physical package not verified.':
+      'قيم منشورة في صفحة الشركة المصنعة؛ لم يتم التحقق من العبوة الفعلية.',
+  'Retailer guidance: keep cool and dry, protected from sunlight.':
+      'إرشادات المتجر: يحفظ في مكان بارد وجاف بعيداً عن أشعة الشمس.',
+  'Retailer ingredients identify milk, wheat (gluten) and soya. Check the package.':
+      'تتضمن مكونات المتجر الحليب والقمح (الغلوتين) والصويا. تحقق من العبوة.',
+  'Retailer reports possible nuts; check the package for the complete warning.':
+      'يذكر المتجر احتمال وجود مكسرات؛ تحقق من التحذير الكامل على العبوة.',
+  'Retailer summary: milk chocolate, glucose syrup, wheat flour, sugar, palm fat, skimmed milk powder, cocoa, salt, modified corn starch, E500, soya lecithin and vanilla. Full package list: Not verified.': 'ملخص المتجر: شوكولاتة الحليب وشراب الغلوكوز ودقيق القمح والسكر ودهن النخيل ومسحوق الحليب منزوع الدسم والكاكاو والملح ونشا الذرة المعدل وE500 وليسيثين الصويا والفانيليا. قائمة العبوة الكاملة: غير متحقق منها.',
+  'Partial retailer nutrition panel; missing values are not verified.':
+      'جدول غذائي جزئي من المتجر؛ القيم الناقصة غير متحقق منها.',
+  'Retailer lists wheat (gluten) and milk (lactose). Check the package.':
+      'يذكر المتجر القمح (الغلوتين) والحليب (اللاكتوز). تحقق من العبوة.',
+  'Retailer summary: corn, palm olein and cheese seasoning with dairy powders, wheat flour, maltodextrin, salt, vegetable oils, tomato, onion, garlic, dextrose, flavourings, E508, E621, E270, E330, E160c, E160b, E150a and E551. Full package list: Not verified.': 'ملخص المتجر: ذرة وأولين النخيل وتوابل الجبن مع مساحيق الألبان ودقيق القمح ومالتوديكسترين وملح وزيوت نباتية وطماطم وبصل وثوم ودكستروز ونكهات وE508 وE621 وE270 وE330 وE160c وE160b وE150a وE551. قائمة العبوة الكاملة: غير متحقق منها.',
+  'The manufacturer lists the 1 L size and a shared nutrition panel. Check the physical package for its current label. The existing image matches the variant but reuse rights are not verified, so a placeholder is shown.': 'تذكر الشركة المصنعة عبوة اللتر الواحد وجدولاً غذائياً مشتركاً. تحقق من الملصق الحالي على العبوة الفعلية. الصورة الحالية تطابق الصنف، لكن حقوق إعادة استخدامها غير متحقق منها؛ لذلك يظهر رسم توضيحي.',
+  'The exact 1.3 L manufacturer page confirms the juice variant but does not publish a complete label. The existing image matches the variant but reuse rights are not verified, so a placeholder is shown.': 'تؤكد صفحة الشركة المصنعة لعبوة ١٫٣ لتر صنف العصير، لكنها لا تنشر الملصق الكامل. الصورة الحالية تطابق الصنف، لكن حقوق إعادة استخدامها غير متحقق منها؛ لذلك يظهر رسم توضيحي.',
+  'Saudi retailer pages match the 600 ml bottle. A complete package nutrition and mineral panel was not available. The existing image matches the variant but reuse rights are not verified, so a placeholder is shown.': 'تطابق صفحات المتاجر السعودية عبوة ٦٠٠ مل. لم يتوفر جدول كامل للقيم الغذائية والمعادن. الصورة الحالية تطابق الصنف، لكن حقوق إعادة استخدامها غير متحقق منها؛ لذلك يظهر رسم توضيحي.',
+  'The Saudi retailer lists a 25 g serving for the 50 g pack. Only published nutrition values are included. Ingredient text is a summary, not a full package transcription. Check the actual label. Image reuse rights are not verified, so a placeholder is shown.': 'يذكر المتجر السعودي حصة ٢٥ غراماً لعبوة ٥٠ غراماً. أُدرجت القيم الغذائية المنشورة فقط. المكونات ملخص وليست نسخاً كاملاً للعبوة. تحقق من الملصق الفعلي. حقوق استخدام الصورة غير متحقق منها؛ لذلك يظهر رسم توضيحي.',
+  'The Saudi 48 g listing was used; US recipes and other pack sizes were excluded. Ingredient text is a summary, not a full package transcription. The existing image matches the variant but reuse rights are not verified, so a placeholder is shown.': 'استُخدمت صفحة العبوة السعودية ٤٨ غراماً دون اعتماد تركيبات السوق الأمريكي أو أحجام أخرى. المكونات ملخص وليست نسخاً كاملاً للعبوة. الصورة الحالية تطابق الصنف، لكن حقوق استخدامها غير متحقق منها؛ لذلك يظهر رسم توضيحي.',
+  'Almarai fresh full-fat cow milk in a one-litre bottle.':
+      'حليب بقري طازج كامل الدسم من المراعي، عبوة لتر واحد.',
+  'Nadec pasteurized orange juice reconstituted from concentrate, in a 1.3-litre bottle.':
+      'عصير برتقال نادك معاد التحضير من المركزات ومبستر، عبوة ١٫٣ لتر.',
+  'Berain bottled drinking water in a 600 ml bottle.':
+      'مياه شرب بيرين في عبوة ٦٠٠ مل.',
+  'Twix original biscuit and caramel with a milk-chocolate coating, in a 50 g twin-bar pack.':
+      'تويكس الأصلي: بسكويت وكراميل مغطى بشوكولاتة الحليب، عبوة ٥٠ غراماً.',
+  'Doritos tortilla chips with Nacho Cheese seasoning in a 48 g bag.':
+      'رقائق تورتيلا دوريتوس بنكهة جبنة الناتشو، عبوة ٤٨ غراماً.',
+  'Almarai full-fat fresh milk, 1 L bottle with blue cap':
+      'حليب المراعي الطازج كامل الدسم، عبوة لتر واحد بغطاء أزرق',
+  'Nadec orange juice, 1.3 L bottle with green cap':
+      'عصير برتقال نادك، عبوة ١٫٣ لتر بغطاء أخضر',
+  'Berain still drinking water, 600 ml bottle with purple cap':
+      'مياه شرب بيرين غير غازية، عبوة ٦٠٠ مل بغطاء بنفسجي',
+  'Twix original twin chocolate bar in gold 50 g wrapper':
+      'شوكولاتة تويكس الأصلية، قطعتان في غلاف ذهبي بوزن ٥٠ غراماً',
+  'Doritos Nacho Cheese tortilla chips in orange 48 g bag':
+      'رقائق دوريتوس جبنة الناتشو في كيس برتقالي بوزن ٤٨ غراماً',
+  'Category illustration; verified product image needed':
+      'رسم توضيحي للفئة؛ يلزم توفير صورة منتج موثقة',
+  'Not verified — obtain the exact manufacturer manual before use.': 'غير متحقق منه — احصل على دليل الشركة المصنعة للطراز المحدد قبل الاستخدام.',
+  'Not verified — verify before use': 'غير متحقق منه — تحقق قبل الاستخدام',
+  'Demo data: SC-D18': 'بيانات تجريبية: SC-D18',
+  'Demo data: USB-C': 'بيانات تجريبية: USB-C',
+  'Demo data: SC-TOOL-001': 'بيانات تجريبية: SC-TOOL-001',
+  'Demo data: SC-LIGHT-002': 'بيانات تجريبية: SC-LIGHT-002',
+  'Demo data: SC-HOME-003': 'بيانات تجريبية: SC-HOME-003',
+  'Demo data: SC-ELEC-004': 'بيانات تجريبية: SC-ELEC-004',
+  'Demo data: SC-SAFE-005': 'بيانات تجريبية: SC-SAFE-005',
+  'Demo data: SC-ACC-006': 'بيانات تجريبية: SC-ACC-006',
+  'Demo data: SC-HOME-007': 'بيانات تجريبية: SC-HOME-007',
+  'Demo data: the supplied SC-D18 name does not identify a verified manufacturer drill model. Power, battery system, speed and safe operation are not verified.': 'بيانات تجريبية: اسم SC-D18 المقدم لا يحدد طراز مثقاب موثقاً لدى شركة مصنعة. القدرة ونظام البطارية والسرعة والتشغيل الآمن غير متحقق منها.',
+  'Demo data: no manufacturer bulb model or product code is supplied. Fitting, voltage, wattage and light output are not verified.': 'بيانات تجريبية: لم يُقدم طراز مصباح أو رمز منتج لدى شركة مصنعة. القاعدة والجهد والقدرة والإضاءة غير متحقق منها.',
+  'Demo data: no manufacturer organizer model is supplied. Dimensions, materials, load limit and stacking compatibility are not verified.': 'بيانات تجريبية: لم يُقدم طراز منظم تخزين لدى شركة مصنعة. الأبعاد والمواد والحمولة والتوافق عند التكديس غير متحقق منها.',
+  'Demo data: no manufacturer headphone model is supplied. Connectivity, supported devices, battery and accessories are not verified.': 'بيانات تجريبية: لم يُقدم طراز سماعات لدى شركة مصنعة. الاتصال والأجهزة المدعومة والبطارية والملحقات غير متحقق منها.',
+  'Demo data: no manufacturer safety-glasses model or certification is supplied. Protection rating and suitability are not verified. Do not select PPE using this demo listing.': 'بيانات تجريبية: لم يُقدم طراز نظارات حماية أو شهادة اعتماد من شركة مصنعة. مستوى الحماية والملاءمة غير متحقق منهما. لا تعتمد على هذه الصفحة التجريبية لاختيار معدات الوقاية.',
+  'Demo data: no manufacturer charger model is supplied. Connector, voltage, output protocols, regional plug and compatibility are not verified.': 'بيانات تجريبية: لم يُقدم طراز شاحن لدى شركة مصنعة. الموصل والجهد وبروتوكولات الخرج والقابس الإقليمي والتوافق غير متحقق منها.',
+  'Demo data: no manufacturer kettle model is supplied. Capacity, materials, voltage and safety functions are not verified.': 'بيانات تجريبية: لم يُقدم طراز غلاية لدى شركة مصنعة. السعة والمواد والجهد ووظائف السلامة غير متحقق منها.',
+};
