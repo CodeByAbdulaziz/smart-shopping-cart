@@ -29,4 +29,7 @@ const profileArabic = <String, String>{
   'Allergies': 'الحساسية',
   'No allergies saved': 'لا توجد حساسية محفوظة',
   'Edit profile': 'تعديل الملف الشخصي',
+  'Profile': 'الملف الشخصي',
+  'Profile saved': 'تم حفظ الملف الشخصي',
+  'I understand': 'فهمت',
 };

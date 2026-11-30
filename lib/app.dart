@@ -82,44 +82,11 @@ class _SmartShoppingAppState extends State<SmartShoppingApp> {
       _lastAllergyAlert[controller.storeId] = alert;
       final context = navigatorKey.currentContext;
       if (alert == null || context == null) continue;
-      showDialog<void>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          key: const Key('allergy-dialog'),
-          icon: const Icon(
-            Icons.warning_amber_rounded,
-            color: Color(0xFFAA3737),
-            size: 40,
-          ),
-          title: const LText('Allergy warning'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              LText(
-                alert.product.name,
-                style: const TextStyle(fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 8),
-              Text(allergyMessage(dialogContext, alert.allergens)),
-            ],
-          ),
-          actions: [
-            TextButton(
-              key: const Key('allergy-remove'),
-              onPressed: () {
-                controller.decrease(alert.product);
-                Navigator.of(dialogContext).pop();
-              },
-              child: const LText('Remove from cart'),
-            ),
-            FilledButton(
-              key: const Key('allergy-keep'),
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const LText('Keep it'),
-            ),
-          ],
-        ),
+      showAllergyDialog(
+        context,
+        alert.product,
+        alert.allergens,
+        onRemove: () => controller.decrease(alert.product),
       );
     }
   }
@@ -204,7 +171,7 @@ class _SmartShoppingAppState extends State<SmartShoppingApp> {
       builder: (context) {
         Widget screen;
         if (path == '/') {
-          screen = const _EntryGate();
+          screen = const MarketplaceScreen();
         } else if (path == '/profile') {
           screen = const ProfileScreen();
         } else if (path == '/supermarket/choose') {
@@ -295,7 +262,7 @@ class _SmartShoppingAppState extends State<SmartShoppingApp> {
             arabic: session.locale.languageCode == 'ar',
             storeId: path == '/' ? null : store,
           ),
-          child: screen,
+          child: _ProfileGate(child: screen),
         );
       },
     );
@@ -398,6 +365,7 @@ class _ShoppingShellState extends State<ShoppingShell> {
               3 => ProductsScreen(cart: cart, savedOnly: true),
               4 => StoreMapScreen(products: cart.catalog.products),
               5 => SettingsScreen(storeId: cart.storeId),
+              6 => const ProfileForm(),
               _ => HomeScreen(
                 cart: cart,
                 onShop: () => _navigate(0),
@@ -408,9 +376,13 @@ class _ShoppingShellState extends State<ShoppingShell> {
           ),
         ),
         bottomNavigationBar: NavigationBar(
-          selectedIndex: _page < 0 || _page > 4 ? 0 : _page,
-          onDestinationSelected: _navigate,
-          labelBehavior: MediaQuery.sizeOf(context).width < 360
+          selectedIndex: _page == 6
+              ? 5
+              : _page < 0 || _page > 4
+              ? 0
+              : _page,
+          onDestinationSelected: (index) => _navigate(index == 5 ? 6 : index),
+          labelBehavior: MediaQuery.sizeOf(context).width < 420
               ? NavigationDestinationLabelBehavior.onlyShowSelected
               : NavigationDestinationLabelBehavior.alwaysShow,
           destinations: [
@@ -443,6 +415,17 @@ class _ShoppingShellState extends State<ShoppingShell> {
               icon: const Icon(Icons.map_outlined),
               label: context.tr('Map'),
             ),
+            NavigationDestination(
+              key: const Key('nav-profile'),
+              icon: Badge(
+                isLabelVisible:
+                    SessionScope.of(context).allergies.isNotEmpty,
+                backgroundColor: allergyRed,
+                label: Text('${SessionScope.of(context).allergies.length}'),
+                child: const Icon(Icons.person_outline_rounded),
+              ),
+              label: context.tr('Profile'),
+            ),
           ],
         ),
       ),
@@ -450,15 +433,17 @@ class _ShoppingShellState extends State<ShoppingShell> {
   }
 }
 
-/// New shoppers create their allergy profile before reaching the stores.
-class _EntryGate extends StatelessWidget {
-  const _EntryGate();
+/// New shoppers create their allergy profile before any other page,
+/// including pages opened from a direct link or QR code.
+class _ProfileGate extends StatelessWidget {
+  const _ProfileGate({required this.child});
+  final Widget child;
   @override
   Widget build(BuildContext context) {
     final session = SessionScope.of(context);
     return session.guidedSetup && !session.profileSaved
         ? const ProfileScreen(firstRun: true)
-        : const MarketplaceScreen();
+        : child;
   }
 }
 

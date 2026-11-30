@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
+import '../models/allergy.dart';
 import '../models/product.dart';
 import '../services/app_session.dart';
 import '../services/cart_controller.dart';
@@ -10,6 +11,36 @@ import '../widgets/common.dart';
 import '../widgets/product_art.dart';
 import '../data/legacy_equipment_products.dart' show demoSpecificationNotice;
 import '../widgets/product_card.dart';
+
+/// Pops up the red allergy warning once when a product page opens.
+class _AllergyAlertOnOpen extends StatefulWidget {
+  const _AllergyAlertOnOpen({
+    required this.product,
+    required this.allergens,
+    required this.child,
+  });
+  final Product product;
+  final List<Allergen> allergens;
+  final Widget child;
+  @override
+  State<_AllergyAlertOnOpen> createState() => _AllergyAlertOnOpenState();
+}
+
+class _AllergyAlertOnOpenState extends State<_AllergyAlertOnOpen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.allergens.isEmpty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        showAllergyDialog(context, widget.product, widget.allergens);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
 
 class ProductDetailsScreen extends StatelessWidget {
   const ProductDetailsScreen({
@@ -57,9 +88,19 @@ class ProductDetailsScreen extends StatelessWidget {
         ],
       ),
       body: SafeArea(
-        child: PageBody(
+        child: _AllergyAlertOnOpen(
+          product: product,
+          allergens: allergyHits,
+          child: PageBody(
           maxWidth: 1060,
-          child: LayoutBuilder(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (allergyHits.isNotEmpty) ...[
+                AllergyBanner(allergyHits),
+                const SizedBox(height: 20),
+              ],
+              LayoutBuilder(
             builder: (context, box) {
               final artwork = SurfaceCard(
                 color: Color(product.backgroundColor),
@@ -68,10 +109,6 @@ class ProductDetailsScreen extends StatelessWidget {
               final details = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (allergyHits.isNotEmpty) ...[
-                    AllergyBanner(allergyHits),
-                    const SizedBox(height: 16),
-                  ],
                   Eyebrow(
                     '${product.brand} / ${product.category}',
                     color: Theme.of(context).colorScheme.primary,
@@ -406,6 +443,9 @@ class ProductDetailsScreen extends StatelessWidget {
                       children: [artwork, const SizedBox(height: 26), details],
                     );
             },
+          ),
+            ],
+          ),
           ),
         ),
       ),
