@@ -25,7 +25,9 @@ jobs:
           cache: true
       - run: flutter pub get
       # The site lives at https://<user>.github.io/<repo>/
-      - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+      # Keep every icon in the font so a browser's cached copy from an older
+      # build never misses icons added later.
+      - run: flutter build web --release --no-tree-shake-icons --base-href "/${{ github.event.repository.name }}/"
       # Lets links like /<repo>/product/P001 open the app instead of a 404 page.
       - run: cp build/web/index.html build/web/404.html
       - uses: actions/configure-pages@v5
