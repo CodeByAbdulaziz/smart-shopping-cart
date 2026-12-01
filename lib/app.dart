@@ -142,6 +142,7 @@ class _SmartShoppingAppState extends State<SmartShoppingApp> {
         // The robot stop button floats above every page.
         builder: (context, child) => session.guidedSetup
             ? Stack(
+                fit: StackFit.expand,
                 children: [
                   child!,
                   RobotStopButton(navigatorKey: navigatorKey),

@@ -39,4 +39,5 @@ const profileArabic = <String, String>{
   'The robot is moving.': 'الروبوت يعمل.',
   'Resume robot': 'تشغيل الروبوت',
   'STOP': 'إيقاف',
+  'Tip: drag the round button to move it.': 'تلميح: اسحب الزر الدائري لتحريكه.',
 };
