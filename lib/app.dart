@@ -25,6 +25,7 @@ import 'services/product_links.dart';
 import 'services/qr_scan_service.dart';
 import 'widgets/app_theme.dart';
 import 'widgets/common.dart';
+import 'widgets/robot_stop_button.dart';
 
 class SmartShoppingApp extends StatefulWidget {
   const SmartShoppingApp({
@@ -138,6 +139,15 @@ class _SmartShoppingAppState extends State<SmartShoppingApp> {
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         scaffoldMessengerKey: messenger,
         navigatorKey: navigatorKey,
+        // The robot stop button floats above every page.
+        builder: (context, child) => session.guidedSetup
+            ? Stack(
+                children: [
+                  child!,
+                  RobotStopButton(navigatorKey: navigatorKey),
+                ],
+              )
+            : child!,
         initialRoute: widget.initialRoute,
         onGenerateRoute: _route,
         onGenerateInitialRoutes: (path) => [

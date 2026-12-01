@@ -48,6 +48,19 @@ class AppSession extends ChangeNotifier {
   static const _allergiesKey = 'smartcart.profile.allergies';
   static const _chainKey = 'smartcart.supermarket.chain';
   bool profileSaved = false;
+
+  /// Whether the shopper has stopped the cart robot.
+  bool robotStopped = false;
+
+  /// Hook for the real robot connection (Raspberry Pi / backend). Called with
+  /// true to stop and false to resume. Not connected in this prototype.
+  void Function(bool stop)? onRobotCommand;
+
+  void setRobotStopped(bool value) {
+    robotStopped = value;
+    onRobotCommand?.call(value);
+    notifyListeners();
+  }
   Set<Allergen> allergies = {};
   SupermarketChain? supermarketChain;
 

@@ -32,4 +32,11 @@ const profileArabic = <String, String>{
   'Profile': 'الملف الشخصي',
   'Profile saved': 'تم حفظ الملف الشخصي',
   'I understand': 'فهمت',
+  'Stop robot': 'إيقاف الروبوت',
+  'Robot stopped': 'الروبوت متوقف',
+  'Cart robot': 'روبوت العربة',
+  'The robot is stopped.': 'الروبوت متوقف.',
+  'The robot is moving.': 'الروبوت يعمل.',
+  'Resume robot': 'تشغيل الروبوت',
+  'STOP': 'إيقاف',
 };
