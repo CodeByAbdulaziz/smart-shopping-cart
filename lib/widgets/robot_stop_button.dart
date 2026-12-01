@@ -5,10 +5,11 @@ import '../services/app_session.dart';
 
 const _stopRed = Color(0xFFC62828);
 const _goGreen = Color(0xFF1B7F4B);
-const _size = 56.0;
+const _height = 56.0;
+const _width = 136.0;
 const _margin = 12.0;
 
-/// Small round robot stop button floating on top of every page.
+/// Cart-shaped robot stop button ("🛒 STOP") floating on top of every page.
 ///
 /// Tap it to open the stop / resume pop-up. Drag it to move it out of the
 /// way. The robot is not connected yet: [AppSession.onRobotCommand] is where
@@ -26,16 +27,16 @@ class _RobotStopButtonState extends State<RobotStopButton> {
 
   Offset _defaultPosition(Size screen, EdgeInsets padding, bool rtl) {
     // Bottom corner on the "end" side, just above the bottom navigation bar.
-    final x = rtl ? _margin : screen.width - _size - _margin;
-    final y = screen.height - _size - 92 - padding.bottom;
+    final x = rtl ? _margin : screen.width - _width - _margin;
+    final y = screen.height - _height - 92 - padding.bottom;
     return Offset(x, y);
   }
 
   Offset _clamp(Offset value, Size screen, EdgeInsets padding) => Offset(
-    value.dx.clamp(_margin, screen.width - _size - _margin),
+    value.dx.clamp(_margin, screen.width - _width - _margin),
     value.dy.clamp(
       padding.top + _margin,
-      screen.height - _size - padding.bottom - _margin,
+      screen.height - _height - padding.bottom - _margin,
     ),
   );
 
@@ -64,19 +65,38 @@ class _RobotStopButtonState extends State<RobotStopButton> {
           child: Material(
             key: const Key('robot-stop-button'),
             color: stopped ? _goGreen : _stopRed,
-            shape: const CircleBorder(
+            shape: const StadiumBorder(
               side: BorderSide(color: Colors.white, width: 3),
             ),
             elevation: 6,
             child: InkWell(
-              customBorder: const CircleBorder(),
+              customBorder: const StadiumBorder(),
               onTap: () => _openRobotPopup(widget.navigatorKey, session),
-              child: SizedBox.square(
-                dimension: _size,
-                child: Icon(
-                  stopped ? Icons.play_arrow_rounded : Icons.front_hand_rounded,
-                  color: Colors.white,
-                  size: 28,
+              child: SizedBox(
+                width: _width,
+                height: _height,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  textDirection: TextDirection.ltr,
+                  children: [
+                    const Icon(
+                      Icons.shopping_cart_rounded,
+                      color: Colors.white,
+                      size: 30,
+                    ),
+                    const SizedBox(width: 8),
+                    // Always the English word, like a road STOP sign.
+                    Text(
+                      stopped ? 'GO' : 'STOP',
+                      textDirection: TextDirection.ltr,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -147,7 +167,7 @@ void _openRobotPopup(
               ),
               const SizedBox(height: 12),
               const LText(
-                'Tip: drag the round button to move it.',
+                'Tip: drag the cart button to move it.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: Color(0xFF596170)),
               ),
